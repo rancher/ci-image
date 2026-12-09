@@ -1,7 +1,7 @@
 images:
   - name: go1.25
     description: "CI image with Go 1.25 toolchain"
-    base: "registry.suse.com/bci/golang:1.25.14@sha256:f4041ea74930c6048770bcec19afca9a39092d8048dfdba54e87fb07bfc97f59" 
+    base: "registry.suse.com/bci/golang:1.25.14@sha256:a897680378c10bf05dbc38d24b438a2736733eefcd2376aaacc61f672ea87322" 
     language_tag: true
     packages:
       - nodejs24
@@ -17,7 +17,7 @@ images:
 
   - name: go1.26
     description: "CI image with Go 1.26 toolchain"
-    base: "dp.apps.rancher.io/containers/go:1.26.11-dev-36.3@sha256:13961d59d18a3349a97f5249f153345105f02fe42d6d01e446b88facbcc55af6"
+    base: "dp.apps.rancher.io/containers/go:1.26.12-dev-41.3@sha256:ab3e8f48aaa1a8b5c69e5a4b539f959f88e5f6f21e37e3b885f44123869a5be5"
     language_tag: true
     packages:
       - nodejs24
@@ -33,7 +33,7 @@ images:
 
   - name: go1.27
     description: "CI image with Go 1.27 toolchain"
-    base: "dp.apps.rancher.io/containers/go:1.27.4-dev-14.3@sha256:d34316ea8d340accb945a9344851546f246ffbb8e5e626a633fb8477593b8b5c"
+    base: "dp.apps.rancher.io/containers/go:1.27.5-dev-19.3@sha256:dbc25136dd38bde6be8bb8c2ed7866fe9522d398e929a16f75ac77f12ea0dc37"
     language_tag: true
     packages:
       - nodejs24
@@ -49,35 +49,35 @@ images:
 
   - name: python3.11
     description: "CI image with Python 3.11 toolchain"
-    base: "registry.suse.com/bci/python:3.11.17@sha256:34988e1b620e1fda1c400f4f01ea10b8a58cf4c847aec8641b500a05c39f213e"
+    base: "registry.suse.com/bci/python:3.11.17@sha256:48038d59553a08742d142385ccc766555299a96e0ac596deb00264532d97b900"
     language_tag: true
     packages:
     tools:
 
   - name: python3.13
     description: "CI image with Python 3.13 toolchain"
-    base: "registry.suse.com/bci/python:3.13.16@sha256:b1b604b2b42f5fed5f737541dad6b87b1a0090e2f6cc9a9c92ff4f5c3bd84e09"
+    base: "registry.suse.com/bci/python:3.13.16@sha256:7a6d065830df01626690f736d36727b24cf165b9673961d28e2e995d60d8b1ae"
     language_tag: true
     packages:
     tools:
 
   - name: node22
     description: "CI image with Node 22 toolchain"
-    base: "registry.suse.com/bci/nodejs:22.23.4@sha256:81a00859656dfb8b0381e10ed5fbf5406964eaaa89f95e23a5d0a717697b8cbd"
+    base: "registry.suse.com/bci/nodejs:22.23.4@sha256:68828ff6be90f00beb25ee091e55f19f83aabf8d612821d0e55a2a3195eb3a34"
     language_tag: true
     packages:
     tools:
 
   - name: node24
     description: "CI image with Node 24 toolchain"
-    base: "registry.suse.com/bci/nodejs:24.18.1-base@sha256:3fde77f13e86261c773e0998973d685d5ab9f07c5e833fd6c58c94707393e5c2"
+    base: "registry.suse.com/bci/nodejs:24.18.1-base@sha256:be268a476a8d5f1c69c53488e7339156cdf15e786f77ed608a8056d64ba9db87"
     language_tag: true
     packages:
     tools:
 
   - name: charts
     description: "Rancher charts build environment"
-    base: "registry.suse.com/bci/bci-base:15.7@sha256:79595412dc8da75bac1a5f9cc75c7d579523dbeeb6fc594d10b22967819760c3"
+    base: "registry.suse.com/bci/bci-base:15.7@sha256:ae5e41724bc6ebc30d641e509a06f62807aa7799259debad7c4f06cd7b1008c6"
     packages:
       - git
       - patch
@@ -92,7 +92,7 @@ images:
 
   - name: nix
     description: "Nix environment"
-    base: "registry.suse.com/bci/bci-base:15.7@sha256:79595412dc8da75bac1a5f9cc75c7d579523dbeeb6fc594d10b22967819760c3"
+    base: "registry.suse.com/bci/bci-base:15.7@sha256:ae5e41724bc6ebc30d641e509a06f62807aa7799259debad7c4f06cd7b1008c6"
     packages:
       - sudo
       - vim
@@ -128,10 +128,10 @@ universal:
 
   - name: gh
     source: cli/cli
-    version: v2.103.3
+    version: v2.106.1
     checksums:
-      linux/amd64: "4c806978ffce1cec70853302a56d70ac6da4f19bae7adca4e1a8ab00633dd91d"
-      linux/arm64: "ee32df2323c8847f5fac6cb6b4b69ca75828e9329a8f22f677021f7b3306ce63"
+      linux/amd64: "1bbab1a7006c882dcfb729ea48dd592958b0a681b38da26692018f941955266d"
+      linux/arm64: "b661012cb007e5bb27ddc95946c1a4280d266f93af0c99cae7623b7480b72024"
     release:
       download_template: "gh_{version|trimprefix:v}_{os}_{arch}.tar.gz"
       extract: "gh_{version|trimprefix:v}_{os}_{arch}/bin/gh"
@@ -164,10 +164,10 @@ universal:
 
   - name: slsactl
     source: rancherlabs/slsactl
-    version: v0.1.49
+    version: v0.1.54
     checksums:
-      linux/amd64: "506c68861757f605bf80bd8e64d21dca2bd232fb0200bcf0d9ec84547d6ec5f8"
-      linux/arm64: "0ee1a29b0a60f0c57fed60cfbcfd23a8a6c9db0b29b1a377eb48aa7a86aeb1bb"
+      linux/amd64: "f23dcce8ac5fc202169afe2373de792758f1a6302a2fadd2c85dfc9bec7da46b"
+      linux/arm64: "1507960d175cd8402b5fc9d8ed3a45a08731e89754a557a6e400fb14f464f701"
     release:
       download_template: "slsactl_{version|trimprefix:v}_{os}_{arch}.tar.gz"
       extract: "slsactl"
@@ -175,10 +175,10 @@ universal:
 
   - name: yq
     source: mikefarah/yq
-    version: v4.54.1
+    version: v4.54.3
     checksums:
-      linux/amd64: "8e34fc298390875de416e6a4afcb8cabeceb25d9aa8506c1a2f9353cf702ea5f"
-      linux/arm64: "189088da0c6429ec5178dfaab1a114805f6cab0b61b165ab236efedf1d57a71b"
+      linux/amd64: "129534601871538efe0ba4c5e62a34fb1d5f469bcb975c4fddeb467d82974973"
+      linux/arm64: "89f69310b61b68d1245065a1241d1fc843f7a36cd6103ffd77ad987613bd1b67"
     release:
       download_template: "yq_{os}_{arch}"
       checksum_template: "checksums"
@@ -187,10 +187,10 @@ universal:
 tools:
   - name: golangci-lint
     source: golangci/golangci-lint
-    version: v2.15.0
+    version: v2.16.0
     checksums:
-      linux/amd64: "9b7fe6a6bf6334b98decf8d86b11415ea7889afdabdd1959fdce23af2a9ebcea"
-      linux/arm64: "b4d8f17068b35ee6060cc2f69a16fb48740d706fbba81661c318649c114a6998"
+      linux/amd64: "9bb2f6f4a1d527a30f4dbf185efcb6435e86578f3bef62eb0a476467ca15e758"
+      linux/arm64: "528fd13315d32c624407cbd1f8e0193cbb469c3911ff5c998fbc5a40091e1066"
     release:
       download_template: "golangci-lint-{version|trimprefix:v}-{os}-{arch}.tar.gz"
       extract: "golangci-lint-{version|trimprefix:v}-{os}-{arch}/golangci-lint"
@@ -198,10 +198,10 @@ tools:
 
   - name: goreleaser
     source: goreleaser/goreleaser
-    version: v2.20.0
+    version: v2.20.5
     checksums:
-      linux/amd64: "d2483159e6007f814132cb56635ad30a70013dbeb813d6033a7e01adf6ae108c"
-      linux/arm64: "2dada0a6bbcd10f3a05228d98e77d25fb362efb9e5bab6362cf37e64c8a26cb9"
+      linux/amd64: "ec0820f23721d75a7ab89286ef21d5bcc4693c499c8a4e2872de34bc7289fa7f"
+      linux/arm64: "c2abfb9d843cf9883274678ad169633c3c27889c531d72c814241b1032026eb3"
     release:
       download_template: "goreleaser_{os|title}_{arch|replace:amd64=x86_64}.tar.gz"
       extract: "goreleaser"
@@ -217,10 +217,10 @@ tools:
 
   - name: oras
     source: oras-project/oras
-    version: v1.3.6
+    version: v1.4.0
     checksums:
-      linux/amd64: "66fb0ad7206f3f6fa77ed5b552049d364ccf4b50b1684554f731f76302b52ca0"
-      linux/arm64: "b84269e78dfc2d5329a4aab373da3200de95e6c138338cf6c66c10c0a3f248c1"
+      linux/amd64: "d8e1dce2fd8ce996f1d901845b688eb0cf505a6082897606f053825bb47935d1"
+      linux/arm64: "0791fc200831563e498638d30e8ee8aac20ad1da2610760120fe3f770e12a8a4"
     release:
       download_template: "oras_{version|trimprefix:v}_{os}_{arch}.tar.gz"
       extract: "oras"

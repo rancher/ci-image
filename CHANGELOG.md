@@ -4,6 +4,87 @@ All notable changes to ci-image are documented here.
 Versions follow the `YYYYMMDD-<run_number>` format used by CI builds.
 
 <!-- BEGIN ENTRIES -->
+## Revision: 20261209-39 (2026-12-09)
+
+### Image: go1.25:20261209-39
+
+- Base image: `registry.suse.com/bci/golang:1.25.14` → `registry.suse.com/bci/golang:1.25.14`
+- `gh`: `v2.103.3` → `v2.106.1`
+- `golangci-lint`: `v2.15.0` → `v2.16.0`
+- `goreleaser`: `v2.20.0` → `v2.20.5`
+- `oras`: `v1.3.6` → `v1.4.0`
+- `slsactl`: `v0.1.49` → `v0.1.54`
+- `yq`: `v4.54.1` → `v4.54.3`
+
+### Image: go1.26:20261209-39
+
+- Base image: `dp.apps.rancher.io/containers/go:1.26.11-dev-36.3` → `dp.apps.rancher.io/containers/go:1.26.12-dev-41.3`
+- Go: `1.26.11` → `1.26.12`
+- Rolling tag: `1.26.11` → `1.26.12`
+- `gh`: `v2.103.3` → `v2.106.1`
+- `golangci-lint`: `v2.15.0` → `v2.16.0`
+- `goreleaser`: `v2.20.0` → `v2.20.5`
+- `oras`: `v1.3.6` → `v1.4.0`
+- `slsactl`: `v0.1.49` → `v0.1.54`
+- `yq`: `v4.54.1` → `v4.54.3`
+
+### Image: go1.27:20261209-39
+
+- Base image: `dp.apps.rancher.io/containers/go:1.27.4-dev-14.3` → `dp.apps.rancher.io/containers/go:1.27.5-dev-19.3`
+- Go: `1.27.4` → `1.27.5`
+- Rolling tag: `1.27.4` → `1.27.5`
+- `gh`: `v2.103.3` → `v2.106.1`
+- `golangci-lint`: `v2.15.0` → `v2.16.0`
+- `goreleaser`: `v2.20.0` → `v2.20.5`
+- `oras`: `v1.3.6` → `v1.4.0`
+- `slsactl`: `v0.1.49` → `v0.1.54`
+- `yq`: `v4.54.1` → `v4.54.3`
+
+### Image: python3.11:20261209-39
+
+- Base image: `registry.suse.com/bci/python:3.11.17` → `registry.suse.com/bci/python:3.11.17`
+- `gh`: `v2.103.3` → `v2.106.1`
+- `slsactl`: `v0.1.49` → `v0.1.54`
+- `yq`: `v4.54.1` → `v4.54.3`
+
+### Image: python3.13:20261209-39
+
+- Base image: `registry.suse.com/bci/python:3.13.16` → `registry.suse.com/bci/python:3.13.16`
+- `gh`: `v2.103.3` → `v2.106.1`
+- `slsactl`: `v0.1.49` → `v0.1.54`
+- `yq`: `v4.54.1` → `v4.54.3`
+
+### Image: node22:20261209-39
+
+- Base image: `registry.suse.com/bci/nodejs:22.23.4` → `registry.suse.com/bci/nodejs:22.23.4`
+- `gh`: `v2.103.3` → `v2.106.1`
+- `slsactl`: `v0.1.49` → `v0.1.54`
+- `yq`: `v4.54.1` → `v4.54.3`
+
+### Image: node24:20261209-39
+
+- Base image: `registry.suse.com/bci/nodejs:24.18.1-base` → `registry.suse.com/bci/nodejs:24.18.1-base`
+- `gh`: `v2.103.3` → `v2.106.1`
+- `slsactl`: `v0.1.49` → `v0.1.54`
+- `yq`: `v4.54.1` → `v4.54.3`
+
+### Image: charts:20261209-39
+
+- Base image: `registry.suse.com/bci/bci-base:15.7` → `registry.suse.com/bci/bci-base:15.7`
+- `gh`: `v2.103.3` → `v2.106.1`
+- `golangci-lint`: `v2.15.0` → `v2.16.0`
+- `goreleaser`: `v2.20.0` → `v2.20.5`
+- `oras`: `v1.3.6` → `v1.4.0`
+- `slsactl`: `v0.1.49` → `v0.1.54`
+- `yq`: `v4.54.1` → `v4.54.3`
+
+### Image: nix:20261209-39
+
+- Base image: `registry.suse.com/bci/bci-base:15.7` → `registry.suse.com/bci/bci-base:15.7`
+- `gh`: `v2.103.3` → `v2.106.1`
+- `slsactl`: `v0.1.49` → `v0.1.54`
+- `yq`: `v4.54.1` → `v4.54.3`
+
 ## Revision: 20261117-38 (2026-11-17)
 
 ### Image: charts:20261117-38

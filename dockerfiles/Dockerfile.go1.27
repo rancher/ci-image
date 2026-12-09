@@ -1,4 +1,4 @@
-FROM dp.apps.rancher.io/containers/go:1.27.4-dev-14.3@sha256:d34316ea8d340accb945a9344851546f246ffbb8e5e626a633fb8477593b8b5c
+FROM dp.apps.rancher.io/containers/go:1.27.5-dev-19.3@sha256:dbc25136dd38bde6be8bb8c2ed7866fe9522d398e929a16f75ac77f12ea0dc37
 
 LABEL org.opencontainers.image.source="https://github.com/rancher/ci-image" \
       org.opencontainers.image.title="Rancher go1.27 CI image" \
@@ -58,17 +58,17 @@ RUN case "${ARCH}" in \
     install "${TMP_DIR}/cosign" "/usr/local/bin/cosign" && \
     rm -rf "${TMP_DIR}"
 
-# gh v2.103.3
+# gh v2.106.1
 RUN case "${ARCH}" in \
-        amd64) CHECKSUM="4c806978ffce1cec70853302a56d70ac6da4f19bae7adca4e1a8ab00633dd91d" ;; \
-        arm64) CHECKSUM="ee32df2323c8847f5fac6cb6b4b69ca75828e9329a8f22f677021f7b3306ce63" ;; \
+        amd64) CHECKSUM="1bbab1a7006c882dcfb729ea48dd592958b0a681b38da26692018f941955266d" ;; \
+        arm64) CHECKSUM="b661012cb007e5bb27ddc95946c1a4280d266f93af0c99cae7623b7480b72024" ;; \
         *) echo "Unsupported: ${ARCH}"; exit 1 ;; \
     esac && \
     export TMP_DIR=$(mktemp -d) && \
     export TMP_FILE="${TMP_DIR}/gh.tar.gz" && \
     case "${ARCH}" in \
-        amd64) DOWNLOAD_URL="https://github.com/cli/cli/releases/download/v2.103.3/gh_2.103.3_linux_amd64.tar.gz"; EXTRACT="gh_2.103.3_linux_amd64/bin/gh" ;; \
-        arm64) DOWNLOAD_URL="https://github.com/cli/cli/releases/download/v2.103.3/gh_2.103.3_linux_arm64.tar.gz"; EXTRACT="gh_2.103.3_linux_arm64/bin/gh" ;; \
+        amd64) DOWNLOAD_URL="https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_linux_amd64.tar.gz"; EXTRACT="gh_2.106.1_linux_amd64/bin/gh" ;; \
+        arm64) DOWNLOAD_URL="https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_linux_arm64.tar.gz"; EXTRACT="gh_2.106.1_linux_arm64/bin/gh" ;; \
     esac && \
     curl -fsSL --retry 3 --retry-delay 5 --retry-all-errors "${DOWNLOAD_URL}" > "${TMP_FILE}" && \
     printf "%s  %s\n" "${CHECKSUM}" "${TMP_FILE}" > "${TMP_DIR}/checksum.sha256" && \
@@ -115,17 +115,17 @@ RUN case "${ARCH}" in \
     install "${TMP_DIR}/${EXTRACT}" "/usr/local/bin/helmv4" && \
     rm -rf "${TMP_DIR}"
 
-# slsactl v0.1.49
+# slsactl v0.1.54
 RUN case "${ARCH}" in \
-        amd64) CHECKSUM="506c68861757f605bf80bd8e64d21dca2bd232fb0200bcf0d9ec84547d6ec5f8" ;; \
-        arm64) CHECKSUM="0ee1a29b0a60f0c57fed60cfbcfd23a8a6c9db0b29b1a377eb48aa7a86aeb1bb" ;; \
+        amd64) CHECKSUM="f23dcce8ac5fc202169afe2373de792758f1a6302a2fadd2c85dfc9bec7da46b" ;; \
+        arm64) CHECKSUM="1507960d175cd8402b5fc9d8ed3a45a08731e89754a557a6e400fb14f464f701" ;; \
         *) echo "Unsupported: ${ARCH}"; exit 1 ;; \
     esac && \
     export TMP_DIR=$(mktemp -d) && \
     export TMP_FILE="${TMP_DIR}/slsactl.tar.gz" && \
     case "${ARCH}" in \
-        amd64) DOWNLOAD_URL="https://github.com/rancherlabs/slsactl/releases/download/v0.1.49/slsactl_0.1.49_linux_amd64.tar.gz"; EXTRACT="slsactl" ;; \
-        arm64) DOWNLOAD_URL="https://github.com/rancherlabs/slsactl/releases/download/v0.1.49/slsactl_0.1.49_linux_arm64.tar.gz"; EXTRACT="slsactl" ;; \
+        amd64) DOWNLOAD_URL="https://github.com/rancherlabs/slsactl/releases/download/v0.1.54/slsactl_0.1.54_linux_amd64.tar.gz"; EXTRACT="slsactl" ;; \
+        arm64) DOWNLOAD_URL="https://github.com/rancherlabs/slsactl/releases/download/v0.1.54/slsactl_0.1.54_linux_arm64.tar.gz"; EXTRACT="slsactl" ;; \
     esac && \
     curl -fsSL --retry 3 --retry-delay 5 --retry-all-errors "${DOWNLOAD_URL}" > "${TMP_FILE}" && \
     printf "%s  %s\n" "${CHECKSUM}" "${TMP_FILE}" > "${TMP_DIR}/checksum.sha256" && \
@@ -134,16 +134,16 @@ RUN case "${ARCH}" in \
     install "${TMP_DIR}/${EXTRACT}" "/usr/local/bin/slsactl" && \
     rm -rf "${TMP_DIR}"
 
-# yq v4.54.1
+# yq v4.54.3
 RUN case "${ARCH}" in \
-        amd64) CHECKSUM="8e34fc298390875de416e6a4afcb8cabeceb25d9aa8506c1a2f9353cf702ea5f" ;; \
-        arm64) CHECKSUM="189088da0c6429ec5178dfaab1a114805f6cab0b61b165ab236efedf1d57a71b" ;; \
+        amd64) CHECKSUM="129534601871538efe0ba4c5e62a34fb1d5f469bcb975c4fddeb467d82974973" ;; \
+        arm64) CHECKSUM="89f69310b61b68d1245065a1241d1fc843f7a36cd6103ffd77ad987613bd1b67" ;; \
         *) echo "Unsupported: ${ARCH}"; exit 1 ;; \
     esac && \
     export TMP_DIR=$(mktemp -d) && \
     case "${ARCH}" in \
-        amd64) DOWNLOAD_URL="https://github.com/mikefarah/yq/releases/download/v4.54.1/yq_linux_amd64" ;; \
-        arm64) DOWNLOAD_URL="https://github.com/mikefarah/yq/releases/download/v4.54.1/yq_linux_arm64" ;; \
+        amd64) DOWNLOAD_URL="https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_linux_amd64" ;; \
+        arm64) DOWNLOAD_URL="https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_linux_arm64" ;; \
     esac && \
     curl -fsSL --retry 3 --retry-delay 5 --retry-all-errors "${DOWNLOAD_URL}" > "${TMP_DIR}/yq" && \
     printf "%s  %s\n" "${CHECKSUM}" "${TMP_DIR}/yq" > "${TMP_DIR}/checksum.sha256" && \
@@ -151,17 +151,17 @@ RUN case "${ARCH}" in \
     install "${TMP_DIR}/yq" "/usr/local/bin/yq" && \
     rm -rf "${TMP_DIR}"
 
-# golangci-lint v2.15.0
+# golangci-lint v2.16.0
 RUN case "${ARCH}" in \
-        amd64) CHECKSUM="9b7fe6a6bf6334b98decf8d86b11415ea7889afdabdd1959fdce23af2a9ebcea" ;; \
-        arm64) CHECKSUM="b4d8f17068b35ee6060cc2f69a16fb48740d706fbba81661c318649c114a6998" ;; \
+        amd64) CHECKSUM="9bb2f6f4a1d527a30f4dbf185efcb6435e86578f3bef62eb0a476467ca15e758" ;; \
+        arm64) CHECKSUM="528fd13315d32c624407cbd1f8e0193cbb469c3911ff5c998fbc5a40091e1066" ;; \
         *) echo "Unsupported: ${ARCH}"; exit 1 ;; \
     esac && \
     export TMP_DIR=$(mktemp -d) && \
     export TMP_FILE="${TMP_DIR}/golangci-lint.tar.gz" && \
     case "${ARCH}" in \
-        amd64) DOWNLOAD_URL="https://github.com/golangci/golangci-lint/releases/download/v2.15.0/golangci-lint-2.15.0-linux-amd64.tar.gz"; EXTRACT="golangci-lint-2.15.0-linux-amd64/golangci-lint" ;; \
-        arm64) DOWNLOAD_URL="https://github.com/golangci/golangci-lint/releases/download/v2.15.0/golangci-lint-2.15.0-linux-arm64.tar.gz"; EXTRACT="golangci-lint-2.15.0-linux-arm64/golangci-lint" ;; \
+        amd64) DOWNLOAD_URL="https://github.com/golangci/golangci-lint/releases/download/v2.16.0/golangci-lint-2.16.0-linux-amd64.tar.gz"; EXTRACT="golangci-lint-2.16.0-linux-amd64/golangci-lint" ;; \
+        arm64) DOWNLOAD_URL="https://github.com/golangci/golangci-lint/releases/download/v2.16.0/golangci-lint-2.16.0-linux-arm64.tar.gz"; EXTRACT="golangci-lint-2.16.0-linux-arm64/golangci-lint" ;; \
     esac && \
     curl -fsSL --retry 3 --retry-delay 5 --retry-all-errors "${DOWNLOAD_URL}" > "${TMP_FILE}" && \
     printf "%s  %s\n" "${CHECKSUM}" "${TMP_FILE}" > "${TMP_DIR}/checksum.sha256" && \
@@ -170,17 +170,17 @@ RUN case "${ARCH}" in \
     install "${TMP_DIR}/${EXTRACT}" "/usr/local/bin/golangci-lint" && \
     rm -rf "${TMP_DIR}"
 
-# goreleaser v2.20.0
+# goreleaser v2.20.5
 RUN case "${ARCH}" in \
-        amd64) CHECKSUM="d2483159e6007f814132cb56635ad30a70013dbeb813d6033a7e01adf6ae108c" ;; \
-        arm64) CHECKSUM="2dada0a6bbcd10f3a05228d98e77d25fb362efb9e5bab6362cf37e64c8a26cb9" ;; \
+        amd64) CHECKSUM="ec0820f23721d75a7ab89286ef21d5bcc4693c499c8a4e2872de34bc7289fa7f" ;; \
+        arm64) CHECKSUM="c2abfb9d843cf9883274678ad169633c3c27889c531d72c814241b1032026eb3" ;; \
         *) echo "Unsupported: ${ARCH}"; exit 1 ;; \
     esac && \
     export TMP_DIR=$(mktemp -d) && \
     export TMP_FILE="${TMP_DIR}/goreleaser.tar.gz" && \
     case "${ARCH}" in \
-        amd64) DOWNLOAD_URL="https://github.com/goreleaser/goreleaser/releases/download/v2.20.0/goreleaser_Linux_x86_64.tar.gz"; EXTRACT="goreleaser" ;; \
-        arm64) DOWNLOAD_URL="https://github.com/goreleaser/goreleaser/releases/download/v2.20.0/goreleaser_Linux_arm64.tar.gz"; EXTRACT="goreleaser" ;; \
+        amd64) DOWNLOAD_URL="https://github.com/goreleaser/goreleaser/releases/download/v2.20.5/goreleaser_Linux_x86_64.tar.gz"; EXTRACT="goreleaser" ;; \
+        arm64) DOWNLOAD_URL="https://github.com/goreleaser/goreleaser/releases/download/v2.20.5/goreleaser_Linux_arm64.tar.gz"; EXTRACT="goreleaser" ;; \
     esac && \
     curl -fsSL --retry 3 --retry-delay 5 --retry-all-errors "${DOWNLOAD_URL}" > "${TMP_FILE}" && \
     printf "%s  %s\n" "${CHECKSUM}" "${TMP_FILE}" > "${TMP_DIR}/checksum.sha256" && \
@@ -192,17 +192,17 @@ RUN case "${ARCH}" in \
 # govulncheck v1.6.0
 RUN go install golang.org/x/vuln/cmd/govulncheck@19b0bb6a272792b9afa8a6983c3e9b9a1816947f
 
-# oras v1.3.6
+# oras v1.4.0
 RUN case "${ARCH}" in \
-        amd64) CHECKSUM="66fb0ad7206f3f6fa77ed5b552049d364ccf4b50b1684554f731f76302b52ca0" ;; \
-        arm64) CHECKSUM="b84269e78dfc2d5329a4aab373da3200de95e6c138338cf6c66c10c0a3f248c1" ;; \
+        amd64) CHECKSUM="d8e1dce2fd8ce996f1d901845b688eb0cf505a6082897606f053825bb47935d1" ;; \
+        arm64) CHECKSUM="0791fc200831563e498638d30e8ee8aac20ad1da2610760120fe3f770e12a8a4" ;; \
         *) echo "Unsupported: ${ARCH}"; exit 1 ;; \
     esac && \
     export TMP_DIR=$(mktemp -d) && \
     export TMP_FILE="${TMP_DIR}/oras.tar.gz" && \
     case "${ARCH}" in \
-        amd64) DOWNLOAD_URL="https://github.com/oras-project/oras/releases/download/v1.3.6/oras_1.3.6_linux_amd64.tar.gz"; EXTRACT="oras" ;; \
-        arm64) DOWNLOAD_URL="https://github.com/oras-project/oras/releases/download/v1.3.6/oras_1.3.6_linux_arm64.tar.gz"; EXTRACT="oras" ;; \
+        amd64) DOWNLOAD_URL="https://github.com/oras-project/oras/releases/download/v1.4.0/oras_1.4.0_linux_amd64.tar.gz"; EXTRACT="oras" ;; \
+        arm64) DOWNLOAD_URL="https://github.com/oras-project/oras/releases/download/v1.4.0/oras_1.4.0_linux_arm64.tar.gz"; EXTRACT="oras" ;; \
     esac && \
     curl -fsSL --retry 3 --retry-delay 5 --retry-all-errors "${DOWNLOAD_URL}" > "${TMP_FILE}" && \
     printf "%s  %s\n" "${CHECKSUM}" "${TMP_FILE}" > "${TMP_DIR}/checksum.sha256" && \

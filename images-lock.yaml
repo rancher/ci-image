@@ -30,9 +30,9 @@ packages:
 tools:
     charts-build-scripts: v1.9.36
     cosign: v3.1.4
-    gh: v2.103.3
-    golangci-lint: v2.15.0
-    goreleaser: v2.20.0
+    gh: v2.106.1
+    golangci-lint: v2.16.0
+    goreleaser: v2.20.5
     govulncheck: v1.6.0
     helmv3: v3.21.3
     helmv4: v4.2.3
@@ -48,10 +48,10 @@ tools:
     kuberlr: v0.9.0
     nix: 2.35.1
     ob-charts-tool: v0.7.1
-    oras: v1.3.6
+    oras: v1.4.0
     release: v0.78.5
-    slsactl: v0.1.49
-    yq: v4.54.1
+    slsactl: v0.1.54
+    yq: v4.54.3
 selectors:
     - helm
     - kubectl
@@ -78,7 +78,7 @@ hooks:
             checksum: 3cc315f4364a4bdc66ae08273ab09270
 configs:
     charts:
-        base: registry.suse.com/bci/bci-base:15.7@sha256:79595412dc8da75bac1a5f9cc75c7d579523dbeeb6fc594d10b22967819760c3
+        base: registry.suse.com/bci/bci-base:15.7@sha256:ae5e41724bc6ebc30d641e509a06f62807aa7799259debad7c4f06cd7b1008c6
         platforms:
             - linux/amd64
             - linux/arm64
@@ -113,7 +113,7 @@ configs:
             kubectl: kubectl1.36
         description: Rancher charts build environment
     go1.25:
-        base: registry.suse.com/bci/golang:1.25.14@sha256:f4041ea74930c6048770bcec19afca9a39092d8048dfdba54e87fb07bfc97f59
+        base: registry.suse.com/bci/golang:1.25.14@sha256:a897680378c10bf05dbc38d24b438a2736733eefcd2376aaacc61f672ea87322
         platforms:
             - linux/amd64
             - linux/arm64
@@ -152,7 +152,7 @@ configs:
             - 1.25.14
         description: CI image with Go 1.25 toolchain
     go1.26:
-        base: dp.apps.rancher.io/containers/go:1.26.11-dev-36.3@sha256:13961d59d18a3349a97f5249f153345105f02fe42d6d01e446b88facbcc55af6
+        base: dp.apps.rancher.io/containers/go:1.26.12-dev-41.3@sha256:ab3e8f48aaa1a8b5c69e5a4b539f959f88e5f6f21e37e3b885f44123869a5be5
         platforms:
             - linux/amd64
             - linux/arm64
@@ -186,12 +186,12 @@ configs:
             helm: helmv4
             kubectl: kubectl1.36
         language: go
-        language_version: 1.26.11
+        language_version: 1.26.12
         tag_aliases:
-            - 1.26.11
+            - 1.26.12
         description: CI image with Go 1.26 toolchain
     go1.27:
-        base: dp.apps.rancher.io/containers/go:1.27.4-dev-14.3@sha256:d34316ea8d340accb945a9344851546f246ffbb8e5e626a633fb8477593b8b5c
+        base: dp.apps.rancher.io/containers/go:1.27.5-dev-19.3@sha256:dbc25136dd38bde6be8bb8c2ed7866fe9522d398e929a16f75ac77f12ea0dc37
         platforms:
             - linux/amd64
             - linux/arm64
@@ -225,12 +225,12 @@ configs:
             helm: helmv4
             kubectl: kubectl1.36
         language: go
-        language_version: 1.27.4
+        language_version: 1.27.5
         tag_aliases:
-            - 1.27.4
+            - 1.27.5
         description: CI image with Go 1.27 toolchain
     nix:
-        base: registry.suse.com/bci/bci-base:15.7@sha256:79595412dc8da75bac1a5f9cc75c7d579523dbeeb6fc594d10b22967819760c3
+        base: registry.suse.com/bci/bci-base:15.7@sha256:ae5e41724bc6ebc30d641e509a06f62807aa7799259debad7c4f06cd7b1008c6
         platforms:
             - linux/amd64
             - linux/arm64
@@ -249,7 +249,7 @@ configs:
             helm: helmv4
         description: Nix environment
     node22:
-        base: registry.suse.com/bci/nodejs:22.23.4@sha256:81a00859656dfb8b0381e10ed5fbf5406964eaaa89f95e23a5d0a717697b8cbd
+        base: registry.suse.com/bci/nodejs:22.23.4@sha256:68828ff6be90f00beb25ee091e55f19f83aabf8d612821d0e55a2a3195eb3a34
         platforms:
             - linux/amd64
             - linux/arm64
@@ -268,7 +268,7 @@ configs:
             - 22.23.4
         description: CI image with Node 22 toolchain
     node24:
-        base: registry.suse.com/bci/nodejs:24.18.1-base@sha256:3fde77f13e86261c773e0998973d685d5ab9f07c5e833fd6c58c94707393e5c2
+        base: registry.suse.com/bci/nodejs:24.18.1-base@sha256:be268a476a8d5f1c69c53488e7339156cdf15e786f77ed608a8056d64ba9db87
         platforms:
             - linux/amd64
             - linux/arm64
@@ -287,7 +287,7 @@ configs:
             - 24.18.1
         description: CI image with Node 24 toolchain
     python3.11:
-        base: registry.suse.com/bci/python:3.11.17@sha256:34988e1b620e1fda1c400f4f01ea10b8a58cf4c847aec8641b500a05c39f213e
+        base: registry.suse.com/bci/python:3.11.17@sha256:48038d59553a08742d142385ccc766555299a96e0ac596deb00264532d97b900
         platforms:
             - linux/amd64
             - linux/arm64
@@ -306,7 +306,7 @@ configs:
             - 3.11.17
         description: CI image with Python 3.11 toolchain
     python3.13:
-        base: registry.suse.com/bci/python:3.13.16@sha256:b1b604b2b42f5fed5f737541dad6b87b1a0090e2f6cc9a9c92ff4f5c3bd84e09
+        base: registry.suse.com/bci/python:3.13.16@sha256:7a6d065830df01626690f736d36727b24cf165b9673961d28e2e995d60d8b1ae
         platforms:
             - linux/amd64
             - linux/arm64

@@ -1,4 +1,4 @@
-FROM registry.suse.com/bci/python:3.11.17@sha256:34988e1b620e1fda1c400f4f01ea10b8a58cf4c847aec8641b500a05c39f213e
+FROM registry.suse.com/bci/python:3.11.17@sha256:48038d59553a08742d142385ccc766555299a96e0ac596deb00264532d97b900
 
 LABEL org.opencontainers.image.source="https://github.com/rancher/ci-image" \
       org.opencontainers.image.title="Rancher python3.11 CI image" \
@@ -56,17 +56,17 @@ RUN case "${ARCH}" in \
     install "${TMP_DIR}/cosign" "/usr/local/bin/cosign" && \
     rm -rf "${TMP_DIR}"
 
-# gh v2.103.3
+# gh v2.106.1
 RUN case "${ARCH}" in \
-        amd64) CHECKSUM="4c806978ffce1cec70853302a56d70ac6da4f19bae7adca4e1a8ab00633dd91d" ;; \
-        arm64) CHECKSUM="ee32df2323c8847f5fac6cb6b4b69ca75828e9329a8f22f677021f7b3306ce63" ;; \
+        amd64) CHECKSUM="1bbab1a7006c882dcfb729ea48dd592958b0a681b38da26692018f941955266d" ;; \
+        arm64) CHECKSUM="b661012cb007e5bb27ddc95946c1a4280d266f93af0c99cae7623b7480b72024" ;; \
         *) echo "Unsupported: ${ARCH}"; exit 1 ;; \
     esac && \
     export TMP_DIR=$(mktemp -d) && \
     export TMP_FILE="${TMP_DIR}/gh.tar.gz" && \
     case "${ARCH}" in \
-        amd64) DOWNLOAD_URL="https://github.com/cli/cli/releases/download/v2.103.3/gh_2.103.3_linux_amd64.tar.gz"; EXTRACT="gh_2.103.3_linux_amd64/bin/gh" ;; \
-        arm64) DOWNLOAD_URL="https://github.com/cli/cli/releases/download/v2.103.3/gh_2.103.3_linux_arm64.tar.gz"; EXTRACT="gh_2.103.3_linux_arm64/bin/gh" ;; \
+        amd64) DOWNLOAD_URL="https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_linux_amd64.tar.gz"; EXTRACT="gh_2.106.1_linux_amd64/bin/gh" ;; \
+        arm64) DOWNLOAD_URL="https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_linux_arm64.tar.gz"; EXTRACT="gh_2.106.1_linux_arm64/bin/gh" ;; \
     esac && \
     curl -fsSL --retry 3 --retry-delay 5 --retry-all-errors "${DOWNLOAD_URL}" > "${TMP_FILE}" && \
     printf "%s  %s\n" "${CHECKSUM}" "${TMP_FILE}" > "${TMP_DIR}/checksum.sha256" && \
@@ -113,17 +113,17 @@ RUN case "${ARCH}" in \
     install "${TMP_DIR}/${EXTRACT}" "/usr/local/bin/helmv4" && \
     rm -rf "${TMP_DIR}"
 
-# slsactl v0.1.49
+# slsactl v0.1.54
 RUN case "${ARCH}" in \
-        amd64) CHECKSUM="506c68861757f605bf80bd8e64d21dca2bd232fb0200bcf0d9ec84547d6ec5f8" ;; \
-        arm64) CHECKSUM="0ee1a29b0a60f0c57fed60cfbcfd23a8a6c9db0b29b1a377eb48aa7a86aeb1bb" ;; \
+        amd64) CHECKSUM="f23dcce8ac5fc202169afe2373de792758f1a6302a2fadd2c85dfc9bec7da46b" ;; \
+        arm64) CHECKSUM="1507960d175cd8402b5fc9d8ed3a45a08731e89754a557a6e400fb14f464f701" ;; \
         *) echo "Unsupported: ${ARCH}"; exit 1 ;; \
     esac && \
     export TMP_DIR=$(mktemp -d) && \
     export TMP_FILE="${TMP_DIR}/slsactl.tar.gz" && \
     case "${ARCH}" in \
-        amd64) DOWNLOAD_URL="https://github.com/rancherlabs/slsactl/releases/download/v0.1.49/slsactl_0.1.49_linux_amd64.tar.gz"; EXTRACT="slsactl" ;; \
-        arm64) DOWNLOAD_URL="https://github.com/rancherlabs/slsactl/releases/download/v0.1.49/slsactl_0.1.49_linux_arm64.tar.gz"; EXTRACT="slsactl" ;; \
+        amd64) DOWNLOAD_URL="https://github.com/rancherlabs/slsactl/releases/download/v0.1.54/slsactl_0.1.54_linux_amd64.tar.gz"; EXTRACT="slsactl" ;; \
+        arm64) DOWNLOAD_URL="https://github.com/rancherlabs/slsactl/releases/download/v0.1.54/slsactl_0.1.54_linux_arm64.tar.gz"; EXTRACT="slsactl" ;; \
     esac && \
     curl -fsSL --retry 3 --retry-delay 5 --retry-all-errors "${DOWNLOAD_URL}" > "${TMP_FILE}" && \
     printf "%s  %s\n" "${CHECKSUM}" "${TMP_FILE}" > "${TMP_DIR}/checksum.sha256" && \
@@ -132,16 +132,16 @@ RUN case "${ARCH}" in \
     install "${TMP_DIR}/${EXTRACT}" "/usr/local/bin/slsactl" && \
     rm -rf "${TMP_DIR}"
 
-# yq v4.54.1
+# yq v4.54.3
 RUN case "${ARCH}" in \
-        amd64) CHECKSUM="8e34fc298390875de416e6a4afcb8cabeceb25d9aa8506c1a2f9353cf702ea5f" ;; \
-        arm64) CHECKSUM="189088da0c6429ec5178dfaab1a114805f6cab0b61b165ab236efedf1d57a71b" ;; \
+        amd64) CHECKSUM="129534601871538efe0ba4c5e62a34fb1d5f469bcb975c4fddeb467d82974973" ;; \
+        arm64) CHECKSUM="89f69310b61b68d1245065a1241d1fc843f7a36cd6103ffd77ad987613bd1b67" ;; \
         *) echo "Unsupported: ${ARCH}"; exit 1 ;; \
     esac && \
     export TMP_DIR=$(mktemp -d) && \
     case "${ARCH}" in \
-        amd64) DOWNLOAD_URL="https://github.com/mikefarah/yq/releases/download/v4.54.1/yq_linux_amd64" ;; \
-        arm64) DOWNLOAD_URL="https://github.com/mikefarah/yq/releases/download/v4.54.1/yq_linux_arm64" ;; \
+        amd64) DOWNLOAD_URL="https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_linux_amd64" ;; \
+        arm64) DOWNLOAD_URL="https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_linux_arm64" ;; \
     esac && \
     curl -fsSL --retry 3 --retry-delay 5 --retry-all-errors "${DOWNLOAD_URL}" > "${TMP_DIR}/yq" && \
     printf "%s  %s\n" "${CHECKSUM}" "${TMP_DIR}/yq" > "${TMP_DIR}/checksum.sha256" && \

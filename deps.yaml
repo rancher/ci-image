@@ -128,10 +128,10 @@ universal:
 
   - name: gh
     source: cli/cli
-    version: v2.106.1
+    version: v2.107.0
     checksums:
-      linux/amd64: "1bbab1a7006c882dcfb729ea48dd592958b0a681b38da26692018f941955266d"
-      linux/arm64: "b661012cb007e5bb27ddc95946c1a4280d266f93af0c99cae7623b7480b72024"
+      linux/amd64: "3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270"
+      linux/arm64: "2aa49071b5cc4665ae6f3af7d513f874fa9a648daf0aa4107f0630444ffbca1f"
     release:
       download_template: "gh_{version|trimprefix:v}_{os}_{arch}.tar.gz"
       extract: "gh_{version|trimprefix:v}_{os}_{arch}/bin/gh"
@@ -164,10 +164,10 @@ universal:
 
   - name: slsactl
     source: rancherlabs/slsactl
-    version: v0.1.54
+    version: v0.1.56
     checksums:
-      linux/amd64: "f23dcce8ac5fc202169afe2373de792758f1a6302a2fadd2c85dfc9bec7da46b"
-      linux/arm64: "1507960d175cd8402b5fc9d8ed3a45a08731e89754a557a6e400fb14f464f701"
+      linux/amd64: "b2fd0709da025513e94da8baf986cae4d16eb7d0e42b21f9441765a9091d5717"
+      linux/arm64: "bdc73930f24c0fa0bcde62d45e68df584617df2ec9e438f1e3c7131d0d48c5ad"
     release:
       download_template: "slsactl_{version|trimprefix:v}_{os}_{arch}.tar.gz"
       extract: "slsactl"
@@ -175,10 +175,10 @@ universal:
 
   - name: yq
     source: mikefarah/yq
-    version: v4.54.3
+    version: v4.55.1
     checksums:
-      linux/amd64: "129534601871538efe0ba4c5e62a34fb1d5f469bcb975c4fddeb467d82974973"
-      linux/arm64: "89f69310b61b68d1245065a1241d1fc843f7a36cd6103ffd77ad987613bd1b67"
+      linux/amd64: "6e92be74575f4a03255b0aff9f7fcba37071a26c955387d4f62ca21ed4e190e9"
+      linux/arm64: "69d0349df0e6b6bcedc7261d4672c09169505fbbbce277e4a20dcec8ee7580e9"
     release:
       download_template: "yq_{os}_{arch}"
       checksum_template: "checksums"
@@ -198,10 +198,10 @@ tools:
 
   - name: goreleaser
     source: goreleaser/goreleaser
-    version: v2.20.5
+    version: v2.20.6
     checksums:
-      linux/amd64: "ec0820f23721d75a7ab89286ef21d5bcc4693c499c8a4e2872de34bc7289fa7f"
-      linux/arm64: "c2abfb9d843cf9883274678ad169633c3c27889c531d72c814241b1032026eb3"
+      linux/amd64: "73322553fcadde34cb79b8f889d97f08065d9eb33d54aa99a14500fd3c3def02"
+      linux/arm64: "c2186d626995175f51927d895e2a596dd2cf9da3be076349a39a20e7e0562b1b"
     release:
       download_template: "goreleaser_{os|title}_{arch|replace:amd64=x86_64}.tar.gz"
       extract: "goreleaser"

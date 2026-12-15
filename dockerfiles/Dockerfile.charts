@@ -58,17 +58,17 @@ RUN case "${ARCH}" in \
     install "${TMP_DIR}/cosign" "/usr/local/bin/cosign" && \
     rm -rf "${TMP_DIR}"
 
-# gh v2.106.1
+# gh v2.107.0
 RUN case "${ARCH}" in \
-        amd64) CHECKSUM="1bbab1a7006c882dcfb729ea48dd592958b0a681b38da26692018f941955266d" ;; \
-        arm64) CHECKSUM="b661012cb007e5bb27ddc95946c1a4280d266f93af0c99cae7623b7480b72024" ;; \
+        amd64) CHECKSUM="3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270" ;; \
+        arm64) CHECKSUM="2aa49071b5cc4665ae6f3af7d513f874fa9a648daf0aa4107f0630444ffbca1f" ;; \
         *) echo "Unsupported: ${ARCH}"; exit 1 ;; \
     esac && \
     export TMP_DIR=$(mktemp -d) && \
     export TMP_FILE="${TMP_DIR}/gh.tar.gz" && \
     case "${ARCH}" in \
-        amd64) DOWNLOAD_URL="https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_linux_amd64.tar.gz"; EXTRACT="gh_2.106.1_linux_amd64/bin/gh" ;; \
-        arm64) DOWNLOAD_URL="https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_linux_arm64.tar.gz"; EXTRACT="gh_2.106.1_linux_arm64/bin/gh" ;; \
+        amd64) DOWNLOAD_URL="https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_amd64.tar.gz"; EXTRACT="gh_2.107.0_linux_amd64/bin/gh" ;; \
+        arm64) DOWNLOAD_URL="https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_arm64.tar.gz"; EXTRACT="gh_2.107.0_linux_arm64/bin/gh" ;; \
     esac && \
     curl -fsSL --retry 3 --retry-delay 5 --retry-all-errors "${DOWNLOAD_URL}" > "${TMP_FILE}" && \
     printf "%s  %s\n" "${CHECKSUM}" "${TMP_FILE}" > "${TMP_DIR}/checksum.sha256" && \
@@ -115,17 +115,17 @@ RUN case "${ARCH}" in \
     install "${TMP_DIR}/${EXTRACT}" "/usr/local/bin/helmv4" && \
     rm -rf "${TMP_DIR}"
 
-# slsactl v0.1.54
+# slsactl v0.1.56
 RUN case "${ARCH}" in \
-        amd64) CHECKSUM="f23dcce8ac5fc202169afe2373de792758f1a6302a2fadd2c85dfc9bec7da46b" ;; \
-        arm64) CHECKSUM="1507960d175cd8402b5fc9d8ed3a45a08731e89754a557a6e400fb14f464f701" ;; \
+        amd64) CHECKSUM="b2fd0709da025513e94da8baf986cae4d16eb7d0e42b21f9441765a9091d5717" ;; \
+        arm64) CHECKSUM="bdc73930f24c0fa0bcde62d45e68df584617df2ec9e438f1e3c7131d0d48c5ad" ;; \
         *) echo "Unsupported: ${ARCH}"; exit 1 ;; \
     esac && \
     export TMP_DIR=$(mktemp -d) && \
     export TMP_FILE="${TMP_DIR}/slsactl.tar.gz" && \
     case "${ARCH}" in \
-        amd64) DOWNLOAD_URL="https://github.com/rancherlabs/slsactl/releases/download/v0.1.54/slsactl_0.1.54_linux_amd64.tar.gz"; EXTRACT="slsactl" ;; \
-        arm64) DOWNLOAD_URL="https://github.com/rancherlabs/slsactl/releases/download/v0.1.54/slsactl_0.1.54_linux_arm64.tar.gz"; EXTRACT="slsactl" ;; \
+        amd64) DOWNLOAD_URL="https://github.com/rancherlabs/slsactl/releases/download/v0.1.56/slsactl_0.1.56_linux_amd64.tar.gz"; EXTRACT="slsactl" ;; \
+        arm64) DOWNLOAD_URL="https://github.com/rancherlabs/slsactl/releases/download/v0.1.56/slsactl_0.1.56_linux_arm64.tar.gz"; EXTRACT="slsactl" ;; \
     esac && \
     curl -fsSL --retry 3 --retry-delay 5 --retry-all-errors "${DOWNLOAD_URL}" > "${TMP_FILE}" && \
     printf "%s  %s\n" "${CHECKSUM}" "${TMP_FILE}" > "${TMP_DIR}/checksum.sha256" && \
@@ -134,16 +134,16 @@ RUN case "${ARCH}" in \
     install "${TMP_DIR}/${EXTRACT}" "/usr/local/bin/slsactl" && \
     rm -rf "${TMP_DIR}"
 
-# yq v4.54.3
+# yq v4.55.1
 RUN case "${ARCH}" in \
-        amd64) CHECKSUM="129534601871538efe0ba4c5e62a34fb1d5f469bcb975c4fddeb467d82974973" ;; \
-        arm64) CHECKSUM="89f69310b61b68d1245065a1241d1fc843f7a36cd6103ffd77ad987613bd1b67" ;; \
+        amd64) CHECKSUM="6e92be74575f4a03255b0aff9f7fcba37071a26c955387d4f62ca21ed4e190e9" ;; \
+        arm64) CHECKSUM="69d0349df0e6b6bcedc7261d4672c09169505fbbbce277e4a20dcec8ee7580e9" ;; \
         *) echo "Unsupported: ${ARCH}"; exit 1 ;; \
     esac && \
     export TMP_DIR=$(mktemp -d) && \
     case "${ARCH}" in \
-        amd64) DOWNLOAD_URL="https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_linux_amd64" ;; \
-        arm64) DOWNLOAD_URL="https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_linux_arm64" ;; \
+        amd64) DOWNLOAD_URL="https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_linux_amd64" ;; \
+        arm64) DOWNLOAD_URL="https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_linux_arm64" ;; \
     esac && \
     curl -fsSL --retry 3 --retry-delay 5 --retry-all-errors "${DOWNLOAD_URL}" > "${TMP_DIR}/yq" && \
     printf "%s  %s\n" "${CHECKSUM}" "${TMP_DIR}/yq" > "${TMP_DIR}/checksum.sha256" && \
@@ -170,17 +170,17 @@ RUN case "${ARCH}" in \
     install "${TMP_DIR}/${EXTRACT}" "/usr/local/bin/golangci-lint" && \
     rm -rf "${TMP_DIR}"
 
-# goreleaser v2.20.5
+# goreleaser v2.20.6
 RUN case "${ARCH}" in \
-        amd64) CHECKSUM="ec0820f23721d75a7ab89286ef21d5bcc4693c499c8a4e2872de34bc7289fa7f" ;; \
-        arm64) CHECKSUM="c2abfb9d843cf9883274678ad169633c3c27889c531d72c814241b1032026eb3" ;; \
+        amd64) CHECKSUM="73322553fcadde34cb79b8f889d97f08065d9eb33d54aa99a14500fd3c3def02" ;; \
+        arm64) CHECKSUM="c2186d626995175f51927d895e2a596dd2cf9da3be076349a39a20e7e0562b1b" ;; \
         *) echo "Unsupported: ${ARCH}"; exit 1 ;; \
     esac && \
     export TMP_DIR=$(mktemp -d) && \
     export TMP_FILE="${TMP_DIR}/goreleaser.tar.gz" && \
     case "${ARCH}" in \
-        amd64) DOWNLOAD_URL="https://github.com/goreleaser/goreleaser/releases/download/v2.20.5/goreleaser_Linux_x86_64.tar.gz"; EXTRACT="goreleaser" ;; \
-        arm64) DOWNLOAD_URL="https://github.com/goreleaser/goreleaser/releases/download/v2.20.5/goreleaser_Linux_arm64.tar.gz"; EXTRACT="goreleaser" ;; \
+        amd64) DOWNLOAD_URL="https://github.com/goreleaser/goreleaser/releases/download/v2.20.6/goreleaser_Linux_x86_64.tar.gz"; EXTRACT="goreleaser" ;; \
+        arm64) DOWNLOAD_URL="https://github.com/goreleaser/goreleaser/releases/download/v2.20.6/goreleaser_Linux_arm64.tar.gz"; EXTRACT="goreleaser" ;; \
     esac && \
     curl -fsSL --retry 3 --retry-delay 5 --retry-all-errors "${DOWNLOAD_URL}" > "${TMP_FILE}" && \
     printf "%s  %s\n" "${CHECKSUM}" "${TMP_FILE}" > "${TMP_DIR}/checksum.sha256" && \
